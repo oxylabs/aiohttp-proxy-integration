@@ -14,6 +14,29 @@
 [<img src="https://img.shields.io/static/v1?label=&message=Aiohttp&color=blue" />](https://github.com/topics/aiohttp) 
 [<img src="https://img.shields.io/static/v1?label=&message=Asyncio&color=yellow" />](https://github.com/topics/asyncio)
 
+This repository shows how to send requests through [Oxylabs' Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877)
+from Python's asynchronous HTTP client, `aiohttp` — both ways of authenticating, how to verify the
+proxy is working, and a runnable project that collects data from multiple pages concurrently.
+
+- [What is aiohttp proxy integration?](#what-is-aiohttp-proxy-integration)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is aiohttp proxy integration?
+
+[aiohttp](https://docs.aiohttp.org/) is an asynchronous HTTP client and server library for
+Python. Integrating it with a proxy means routing every request the client makes through an
+Oxylabs exit node, so a single event loop can hold many concurrent requests open and each one
+leaves from a different IP address.
+
+aiohttp takes a proxy per request or per session, and supports username-and-password
+authentication, which is what [Oxylabs' Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877) use. The rest of this
+guide shows both authentication styles, how to confirm the proxy is in use, and a complete
+project that collects data from several pages at once.
+
 ## Requirements for the Integration
 
 For the integration to work you'll need to install `aiohttp` library, use `Python 3.6` 
@@ -24,7 +47,7 @@ you can install it by using `pip` command:
 pip install aiohttp
 ```
 
-You can get Residential Proxies here: https://oxy.yt/arWH
+You can get Residential Proxies from the [Oxylabs website](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877).
 
 ## Proxy Authentication
 
@@ -174,5 +197,53 @@ and use `pip` command:
 pip install -r requirements.txt
 ```
 
-If you're having any trouble integrating proxies with `aiohttp` and this guide 
-didn't help you - feel free to contact Oxylabs customer support at support@oxylabs.io.
+## Practical use cases
+
+| Use case | What the integration gives you |
+| --- | --- |
+| Concurrent crawling | Hundreds of in-flight requests from one event loop, each leaving through a different exit IP |
+| Paginated collection | A long list of product or listing pages fetched in parallel rather than one after another |
+| Geo-specific checks | The same URL requested through several countries in one run, to compare what each market sees |
+| Long-running jobs | A session kept open across thousands of requests, with rotation handled at the proxy rather than in your code |
+| Availability monitoring | Scheduled checks of the same endpoints, spread across IPs so no single address carries the whole schedule |
+| Async pipelines | A fetch stage that feeds parsing and storage without blocking, which is the reason to use aiohttp in the first place |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Does aiohttp support HTTPS proxies?
+
+aiohttp routes HTTPS requests through an HTTP proxy using the `CONNECT` method, which is what the `proxy=` argument in the examples below does. Passing an `https://` scheme in `proxy=` is not supported by aiohttp itself.
+
+### How do I send the proxy username and password?
+
+Either inline in the proxy URL (`http://user:pass@pr.oxylabs.io:7777`) or as a separate `aiohttp.BasicAuth` object passed as `proxy_auth`. Both are shown below; the second keeps credentials out of the URL that gets logged.
+
+### Do I get a new IP on every request?
+
+With the rotating endpoint, yes — each request is assigned an exit node from the pool. If you need the same IP across several requests, use a sticky session entry node instead; see the [session control documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/session-control?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877).
+
+### Can I choose the country the request comes from?
+
+Yes. Country, city, state and ZIP targeting are set in the proxy username, or through a country-specific entry node. The [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877) lists the parameters.
+
+## Learn more
+
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877) — the product used in this guide
+- [Residential Proxies documentation](https://developers.oxylabs.io/products/proxies/residential-proxies?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877) — authentication, session control and targeting
+- [Pricing](https://oxylabs.io/pricing/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877)
+- [All proxy integrations](https://github.com/oxylabs/proxy-integrations) — the same guide for Selenium, Puppeteer, Playwright, Scrapy and more
+- [Oxylabs documentation](https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
