@@ -232,6 +232,19 @@ Either inline in the proxy URL (`http://user:pass@pr.oxylabs.io:7777`) or as a s
 
 With the rotating endpoint, yes — each request is assigned an exit node from the pool. If you need the same IP across several requests, use a sticky session entry node instead; see the [session control documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/session-control?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877).
 
+### Can one run cover several countries at once?
+
+Yes. Residential and Mobile Proxies accept up to 20 comma-separated ISO 3166-1 alpha-2 country codes in the `cc` username parameter, which suits the geo-specific use case above: one event loop, one proxy URL, exit nodes spread across every market in the list in proportion to the pool available in each.
+
+```python
+USER = "customer-USERNAME-cc-DE,FR,GB,US,LT"
+END_POINT = "pr.oxylabs.io:7777"
+
+# ... proxy=f"http://{USER}:{PASSWORD}@{END_POINT}"
+```
+
+City, state, ZIP and ASN targeting do not apply alongside a country list. The [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877) covers the parameter in full.
+
 ### Can I choose the country the request comes from?
 
 Yes. Country, city, state and ZIP targeting are set in the proxy username, or through a country-specific entry node. The [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=aiohttp-proxy-integration&groupid=877) lists the parameters.
